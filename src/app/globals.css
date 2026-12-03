@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/*
+  Phase 1 base palette only.
+  Phase 2 replaces this with the full token system (3 presets x light/dark).
+*/
+:root {
+  color-scheme: dark;
+
+  --canvas: #0a0a0b;
+  --ink: #e9e3d7;
+  --muted: #8a857c;
+  --line: #24231f;
+  --accent: #d9482b;
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--canvas);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}

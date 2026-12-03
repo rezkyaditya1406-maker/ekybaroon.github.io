@@ -1,0 +1,2 @@
+﻿-- Placeholder migration.
+-- Phase 4 will add the initial schema, indexes, constraints, and RLS policies.

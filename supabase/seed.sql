@@ -1,0 +1,2 @@
+﻿-- Supabase seed data placeholder.
+-- Add verified, non-sensitive seed data only after schema and RLS are in place.
