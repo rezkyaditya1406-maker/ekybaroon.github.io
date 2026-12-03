@@ -1,7 +1,12 @@
 self.__BUILD_MANIFEST = {
   "__rewrites": {
     "afterFiles": [],
-    "beforeFiles": [],
+    "beforeFiles": [
+      {
+        "source": "/ekybaroon.github.io//_next/:path+",
+        "destination": "/ekybaroon.github.io/_next/:path+"
+      }
+    ],
     "fallback": []
   },
   "sortedPages": [
