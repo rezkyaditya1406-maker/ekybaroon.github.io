@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rezky Aditya — Eky Baroon Personal Portfolio">
+  <title>Eky Baroon — Personal Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="intro-screen" id="introScreen" role="dialog" aria-modal="true" aria-labelledby="introTitle" aria-hidden="false">
+    <div class="intro-atmosphere" aria-hidden="true">
+      <div class="intro-grid"></div>
+      <div class="intro-orbit intro-orbit-one"></div>
+      <div class="intro-orbit intro-orbit-two"></div>
+      <span class="intro-star intro-star-one"></span>
+      <span class="intro-star intro-star-two"></span>
+      <span class="intro-star intro-star-three"></span>
+    </div>
+
+    <div class="intro-content">
+      <p class="intro-kicker">PERSONAL PORTFOLIO <span>·</span> 2026</p>
+      <div class="intro-monogram" aria-hidden="true">
+        <span>E</span><span>B</span>
+        <i></i>
+      </div>
+      <h1 class="intro-title" id="introTitle"><span>EKY</span><span>BAROON</span></h1>
+      <p class="intro-description">Exploring technology. Building identity.</p>
+      <div class="intro-progress" aria-hidden="true"><span></span></div>
+      <p class="intro-status">CRAFTING MY DIGITAL SPACE</p>
+    </div>
+
+    <span class="intro-coordinate intro-coordinate-left" aria-hidden="true">06° 24' 04.8"S</span>
+    <span class="intro-coordinate intro-coordinate-right" aria-hidden="true">BOGOR · INDONESIA</span>
+    <button class="intro-skip" id="skipIntro" type="button">Skip intro <span>↗</span></button>
+  </div>
+
+  <!-- NAVBAR -->
+
+<header class="navbar">
+
+    <!-- LEFT: BRAND -->
+
+    <a href="#home" class="brand">
+
+        <span class="brand-logo">EB</span>
+
+        <span class="brand-name">
+            Eky Baroon
+        </span>
+
+    </a>
+
+
+    <!-- CENTER: NAVIGATION -->
+
+    <nav class="nav-links" id="navLinks">
+
+        <a href="#home" class="active">Home</a>
+
+        <a href="#about">About</a>
+
+        <a href="#portfolio">Portfolio</a>
+
+        <a href="#blog">Blog</a>
+
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+
+    <!-- RIGHT: ACTIONS -->
+
+    <div class="nav-actions">
+
+        <button
+            class="sun-button"
+            id="themeToggle"
+            aria-label="Toggle theme">
+
+            ☼
+
+        </button>
+
+        <button
+            class="theme-button"
+            id="panelToggle"
+            aria-controls="themePanel"
+            aria-expanded="false">
+
+            Theme <span>⌄</span>
+
+        </button>
+
+        <button
+            class="menu-button"
+            id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-controls="navLinks"
+            aria-expanded="false">
+
+            ☰
+
+        </button>
+
+    </div>
+
+</header>
+  <!-- THEME PANEL -->
+  <aside class="theme-panel" id="themePanel" aria-label="Theme settings" aria-hidden="true">
+    <div class="panel-heading">
+      <div>
+        <h3>Choose Your Theme</h3>
+        <p>Select a color theme for your website</p>
+      </div>
+      <button id="closePanel" type="button" aria-label="Close theme settings">×</button>
+    </div>
+
+    <button class="theme-option selected" type="button" data-theme="midnight">
+      <div class="theme-preview midnight-preview">
+        <div>
+          <small>EB · EKY BAROON</small>
+          <strong>Rezky Aditya<br>— Eky Baroon</strong>
+          <span>Exploring Technology.</span>
+        </div>
+        <b>EB</b>
+      </div>
+      <strong>Midnight Dark</strong>
+      <small>Dark · Professional · Elegant</small>
+      <span class="check">✓</span>
+    </button>
+
+    <button class="theme-option" type="button" data-theme="aurora">
+      <div class="theme-preview aurora-preview">
+        <div>
+          <small>EB · EKY BAROON</small>
+          <strong>Rezky Aditya<br>— Eky Baroon</strong>
+          <span>Exploring Technology.</span>
+        </div>
+        <b>EB</b>
+      </div>
+      <strong>Aurora Bloom</strong>
+      <small>Sky · Cobalt · Coral</small>
+      <span class="check">✓</span>
+    </button>
+
+    <button class="theme-option" type="button" data-theme="champagne">
+      <div class="theme-preview champagne-preview">
+        <div>
+          <small>EB · EKY BAROON</small>
+          <strong>Rezky Aditya<br>— Eky Baroon</strong>
+          <span>Exploring Technology.</span>
+        </div>
+        <b>EB</b>
+      </div>
+      <strong>Champagne Atelier</strong>
+      <small>Ivory · Bronze · Exclusive</small>
+      <span class="check">✓</span>
+    </button>
+
+    <button class="theme-option" type="button" data-theme="custom">
+      <div class="theme-preview custom-preview">
+        <div>
+          <small>EB · EKY BAROON</small>
+          <strong>Custom Theme</strong>
+          <span>Your color · Your style</span>
+        </div>
+        <b>EB</b>
+      </div>
+      <strong>Custom Settings</strong>
+      <small>Personalize your experience</small>
+      <span class="check">✓</span>
+    </button>
+
+    <div class="custom-settings" id="customSettings">
+      <label for="accentPicker">Choose accent color</label>
+      <input type="color" id="accentPicker" value="#a99aff">
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- HOME -->
+    <section class="hero page-section" id="home">
+
+      <div class="hero-background">
+        <div class="geometry geometry-one"></div>
+        <div class="geometry geometry-two"></div>
+        <div class="geometry geometry-three"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-stars" aria-hidden="true">
+          <span class="hero-shooting-star"></span>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="welcome">
+          <span></span>
+          Welcome to my portfolio
+        </div>
+
+        <p class="eyebrow">PERSONAL PORTFOLIO</p>
+
+        <h1>
+          <span id="heroName">Rezky Aditya</span>
+          <span id="heroBrand">— Eky Baroon</span>
+        </h1>
+
+        <p class="hero-description" id="heroHeadline">
+          Exploring Technology. Developing Knowledge.<br>
+          Building Identity.
+        </p>
+
+        <div class="small-line"></div>
+
+        <div class="interest-tags">
+          <span>Information Technology</span>
+          <span>Computer Networking</span>
+          <span>Education</span>
+          <span>Leadership</span>
+          <span>Personal Development</span>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="#portfolio" class="primary-button">
+            Explore Portfolio <span>↗</span>
+          </a>
+          <a href="#contact" class="secondary-button">
+            Contact Me
+          </a>
+        </div>
+
+        <div class="social-icons">
+          <a href="#" data-social-link="instagram" aria-label="Instagram">ig</a>
+          <a href="#" data-social-link="github" aria-label="GitHub">gh</a>
+          <a href="#" data-social-link="linkedin" aria-label="LinkedIn">in</a>
+          <a href="#" data-social-link="youtube" aria-label="YouTube">▶</a>
+        </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="glass-frame frame-back"></div>
+        <div class="glass-frame frame-middle"></div>
+
+        <div class="portrait-frame">
+          <img id="profileImage" src="rezky.jpg.png" alt="Foto profil Rezky Aditya">
+          <div class="portrait-placeholder">
+            <span>EB</span>
+            <p>Masukkan foto profil</p>
+            <small>assets/profile.png</small>
+          </div>
+        </div>
+
+        <div class="signature" id="heroSignature">Eky Baroon</div>
+        <div class="visual-caption">PERSONAL BRANDING · 2026</div>
+      </div>
+
+      <div class="hero-footer">
+        <span>© 2026 Eky Baroon. All rights reserved.</span>
+        <a href="#about">Scroll to explore ↓</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="content-section about-section page-section" id="about">
+      <div class="about-layout">
+        <div class="about-copy">
+          <div class="section-label">ABOUT ME —</div>
+          <h2>Get to know me<br>better.</h2>
+          <p class="about-lead" id="profileBio">
+            Nama saya Rezky Aditya, dikenal dengan nama Eky Baroon.
+            Saya merupakan siswa kelas XII SMK Al-Hadiid 1 Cileungsi
+            jurusan Teknik Komputer dan Jaringan.
+          </p>
+          <a href="#portfolio" class="secondary-button">Learn More <span>↗</span></a>
+        </div>
+
+        <div class="about-visual">
+          <div class="about-image-frame">
+            <img id="aboutImage" src="rezky2.jpg.png" alt="Foto profil Rezky Aditya">
+          </div>
+          <div class="about-details">
+            <div><small>FULL NAME</small><strong id="profileDetailName">Rezky Aditya</strong></div>
+            <div><small>BRANDING</small><strong id="profileDetailBrand">Eky Baroon</strong></div>
+            <div><small>EDUCATION</small><strong id="profileEducation">SMK Al-Hadiid 1 Cileungsi</strong></div>
+            <div><small>MAJOR</small><strong id="profileMajor">Teknik Komputer dan Jaringan</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="education-history" id="educationHistory" hidden>
+        <div class="section-label">EDUCATION —</div>
+        <div class="education-grid"></div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="content-section page-section" id="portfolio">
+      <div class="section-label">MY PORTFOLIO —</div>
+
+      <div class="portfolio-layout">
+        <div class="portfolio-intro">
+          <h2>Explore My<br>Projects.</h2>
+          <p>Berbagai proyek dan karya yang saya kembangkan dalam bidang teknologi informasi dan jaringan komputer.</p>
+          <a href="#contact" class="secondary-button">View All Projects <span>↗</span></a>
+        </div>
+
+        <div class="portfolio-gallery">
+          <div class="project-filters" role="group" aria-label="Filter project category">
+            <button type="button" class="active" data-project-filter="all">All</button>
+            <button type="button" data-project-filter="web">Web</button>
+            <button type="button" data-project-filter="networking">Network</button>
+            <button type="button" data-project-filter="tools">Tools</button>
+            <button type="button" data-project-filter="other">Other</button>
+          </div>
+
+          <div class="project-grid">
+        <article class="project-card" data-project-category="networking">
+          <div class="project-art network-art">
+            <span>NETWORKING</span>
+            <strong>01</strong>
+            <div>⌘</div>
+          </div>
+          <h3>Network Monitoring System</h3>
+          <p>Computer Networking</p>
+        </article>
+
+        <article class="project-card" data-project-category="web">
+          <div class="project-art tech-art">
+            <span>WEB DEVELOPMENT</span>
+            <strong>02</strong>
+            <div>EB</div>
+          </div>
+          <h3>Personal Portfolio</h3>
+          <p>Web Development</p>
+        </article>
+
+        <article class="project-card" data-project-category="networking">
+          <div class="project-art mikrotik-art">
+            <span>NETWORK SETUP</span>
+            <strong>03</strong>
+            <div>⌘</div>
+          </div>
+          <h3>MikroTik Configuration</h3>
+          <p>Network Administration</p>
+        </article>
+
+        <article class="project-card" data-project-category="tools">
+          <div class="project-art tools-art">
+            <span>TOOLS</span>
+            <strong>04</strong>
+            <div>✳</div>
+          </div>
+          <h3>IT Tools Collection</h3>
+          <p>Technology</p>
+        </article>
+          </div>
+      </div>
+      </div>
+
+      <div class="achievement-block">
+        <div class="section-label">ACHIEVEMENTS —</div>
+        <h2>Milestones & Experiences.</h2>
+
+        <div class="achievement-list">
+          <div>01 <span>Hafidz Al-Qur'an 30 Juz tingkat nasional</span></div>
+          <div>02 <span>Pendidikan 12 kitab kuning di pesantren</span></div>
+          <div>03 <span>MHQ/MTQ Kabupaten 2022</span></div>
+          <div>04 <span>Purna Paskibraka Kabupaten Bogor 2023</span></div>
+          <div>05 <span>Beasiswa sebagian pendidikan ke Mesir 2023</span></div>
+          <div>06 <span>Kandidat Pelatih Tetap Merpati Putih 2023</span></div>
+          <div>07 <span>Pelatih Pencak Silat PSHT</span></div>
+        </div>
+      </div>
+
+      <div class="certificate-block" id="certificateBlock" hidden>
+        <div class="section-label">CREDENTIALS —</div>
+        <h2>Certificates.</h2>
+        <div class="certificate-grid"></div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section class="content-section page-section" id="blog">
+      <div class="blog-layout">
+        <div class="blog-intro">
+          <div class="section-label">MY BLOG —</div>
+          <h2>Read My<br>Latest Articles.</h2>
+          <p>Artikel, tips, dan pembelajaran seputar teknologi, jaringan, dan pengembangan diri.</p>
+          <a href="#contact" class="secondary-button">View All Articles <span>↗</span></a>
+        </div>
+
+        <div class="blog-grid">
+        <article class="blog-card">
+          <div class="blog-art blog-one">NETWORKING</div>
+          <small>TECHNOLOGY · ARTICLE</small>
+          <h3>Mengenal MikroTik Lebih Dalam</h3>
+          <p>Catatan pembelajaran jaringan komputer.</p>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-art blog-two">EDUCATION</div>
+          <small>EDUCATION · ARTICLE</small>
+          <h3>Pentingnya Pendidikan di Era Digital</h3>
+          <p>Belajar dan berkembang melalui teknologi.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+    
+    <!-- CONTACT -->
+    <section class="content-section contact-section page-section" id="contact">
+      <div>
+        <div class="section-label">GET IN TOUCH —</div>
+        <h2>Let's Connect<br>Together.</h2>
+        <p>
+          Jika kamu memiliki pertanyaan, kerja sama,
+          atau sekadar ingin berkenalan, jangan ragu
+          untuk menghubungi saya.
+        </p>
+        <div class="social-icons">
+          <a href="#" data-social-link="instagram" aria-label="Instagram">ig</a>
+          <a href="#" data-social-link="github" aria-label="GitHub">gh</a>
+          <a href="#" data-social-link="linkedin" aria-label="LinkedIn">in</a>
+          <a href="#" data-social-link="youtube" aria-label="YouTube">▶</a>
+        </div>
+        <div class="contact-art" aria-hidden="true">
+          <div class="contact-orbit"></div>
+          <div class="contact-cube">EB</div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="text" name="subject" placeholder="Subject">
+        <textarea name="message" placeholder="Your Message..." required></textarea>
+        <button type="submit">Send Message ↗</button>
+        <small id="formStatus">Form demo: pengiriman melalui aplikasi email.</small>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Eky Baroon. All rights reserved.</span>
+    <a href="/admin" id="adminDashboardLink">Admin dashboard ↗</a>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <script src="/api/portfolio-config"></script>
+  <script src="script.js"></script>
+</body>
+</html>
