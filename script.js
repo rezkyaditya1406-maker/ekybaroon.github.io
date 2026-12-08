@@ -7,6 +7,71 @@ const skipIntro = document.getElementById("skipIntro");
 const introBackground = Array.from(body.children).filter(element => element !== introScreen);
 let introTimer;
 
+function makeImageZoomable(image) {
+  image.dataset.zoomable = "true";
+  image.tabIndex = 0;
+  image.setAttribute("role", "button");
+  image.setAttribute("aria-label", image.alt ? `Perbesar gambar: ${image.alt}` : "Perbesar gambar");
+}
+
+document.querySelectorAll("img").forEach(image => {
+  if (image instanceof HTMLImageElement) makeImageZoomable(image);
+});
+
+const imagePreviewDialog = document.createElement("dialog");
+imagePreviewDialog.className = "image-preview-dialog";
+imagePreviewDialog.setAttribute("aria-label", "Pratinjau gambar");
+
+const imagePreviewClose = document.createElement("button");
+imagePreviewClose.className = "image-preview-close";
+imagePreviewClose.type = "button";
+imagePreviewClose.setAttribute("aria-label", "Tutup pratinjau gambar");
+imagePreviewClose.textContent = "×";
+
+const imagePreview = document.createElement("img");
+const imagePreviewCaption = document.createElement("p");
+imagePreviewCaption.className = "image-preview-caption";
+imagePreviewDialog.append(imagePreviewClose, imagePreview, imagePreviewCaption);
+body.append(imagePreviewDialog);
+
+let imagePreviewTrigger = null;
+
+function openImagePreview(image) {
+  imagePreviewTrigger = image;
+  imagePreview.src = image.currentSrc || image.src;
+  imagePreview.alt = image.alt;
+  imagePreviewCaption.textContent = image.alt;
+  imagePreviewDialog.showModal();
+}
+
+document.addEventListener("click", event => {
+  const image = event.target;
+  if (image instanceof HTMLImageElement && image.dataset.zoomable === "true") {
+    openImagePreview(image);
+  }
+});
+
+document.addEventListener("keydown", event => {
+  const image = event.target;
+  if (
+    image instanceof HTMLImageElement
+    && image.dataset.zoomable === "true"
+    && (event.key === "Enter" || event.key === " ")
+  ) {
+    event.preventDefault();
+    openImagePreview(image);
+  }
+});
+
+imagePreviewClose.addEventListener("click", () => imagePreviewDialog.close());
+imagePreviewDialog.addEventListener("click", event => {
+  if (event.target === imagePreviewDialog) imagePreviewDialog.close();
+});
+imagePreviewDialog.addEventListener("close", () => {
+  imagePreviewTrigger?.focus();
+  imagePreviewTrigger = null;
+});
+
 function finishIntro() {
   if (!introScreen || introScreen.hidden || introScreen.classList.contains("is-leaving")) {
     return;
@@ -402,6 +467,7 @@ function renderCertificates(certificates) {
       image.className = "certificate-image";
       image.src = certificate.image_url;
       image.alt = `Sertifikat ${certificate.title}`;
+      makeImageZoomable(image);
       card.append(image);
     } else {
       const art = document.createElement("div");

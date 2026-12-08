@@ -457,55 +457,61 @@ export default function AdminPage() {
 
   const saveWebsite = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!supabase) return;
+    if (!supabase) {
+      setNotice("Supabase belum dikonfigurasi. Perubahan tidak dapat disimpan.");
+      return;
+    }
     setBusy(true);
     setNotice("");
 
-    const cleanContent: PortfolioContent = {
-      skills: content.skills.map(item => item.trim()).filter(Boolean),
-      achievements: content.achievements.map(item => item.trim()).filter(Boolean),
-      education: content.education
-        .map(item => ({ institution: item.institution.trim(), detail: item.detail.trim(), year: item.year.trim() }))
-        .filter(item => item.institution),
-      projects: content.projects
-        .map(item => ({ title: item.title.trim(), category: item.category.trim(), description: item.description.trim() }))
-        .filter(item => item.title),
-      blogPosts: content.blogPosts
-        .map(item => ({ title: item.title.trim(), category: item.category.trim(), description: item.description.trim() }))
-        .filter(item => item.title),
-      socialLinks: {
-        instagram: content.socialLinks.instagram.trim(),
-        github: content.socialLinks.github.trim(),
-        linkedin: content.socialLinks.linkedin.trim(),
-        youtube: content.socialLinks.youtube.trim()
+    try {
+      const cleanContent: PortfolioContent = {
+        skills: content.skills.map(item => item.trim()).filter(Boolean),
+        achievements: content.achievements.map(item => item.trim()).filter(Boolean),
+        education: content.education
+          .map(item => ({ institution: item.institution.trim(), detail: item.detail.trim(), year: item.year.trim() }))
+          .filter(item => item.institution),
+        projects: content.projects
+          .map(item => ({ title: item.title.trim(), category: item.category.trim(), description: item.description.trim() }))
+          .filter(item => item.title),
+        blogPosts: content.blogPosts
+          .map(item => ({ title: item.title.trim(), category: item.category.trim(), description: item.description.trim() }))
+          .filter(item => item.title),
+        socialLinks: {
+          instagram: content.socialLinks.instagram.trim(),
+          github: content.socialLinks.github.trim(),
+          linkedin: content.socialLinks.linkedin.trim(),
+          youtube: content.socialLinks.youtube.trim()
+        }
+      };
+
+      const profileResult = await supabase.from("profiles").upsert({
+        id: "main",
+        ...profile,
+        updated_at: new Date().toISOString()
+      });
+      if (profileResult.error) {
+        setNotice(`Gagal menyimpan profil: ${profileResult.error.message}`);
+        return;
       }
-    };
 
-    const profileResult = await supabase.from("profiles").upsert({
-      id: "main",
-      ...profile,
-      updated_at: new Date().toISOString()
-    });
-    if (profileResult.error) {
-      setNotice(`Gagal menyimpan profil: ${profileResult.error.message}`);
+      const contentResult = await supabase.from("site_content").upsert({
+        id: "main",
+        payload: cleanContent,
+        updated_at: new Date().toISOString()
+      });
+      if (contentResult.error) {
+        setNotice(`Profil tersimpan, tetapi konten website gagal disimpan: ${contentResult.error.message}`);
+        return;
+      }
+
+      setContent(cleanContent);
+      setNotice("Profil dan konten website berhasil diperbarui.");
+    } catch (error) {
+      setNotice(`Gagal menyimpan website: ${error instanceof Error ? error.message : "Kesalahan tidak diketahui."}`);
+    } finally {
       setBusy(false);
-      return;
     }
-
-    const contentResult = await supabase.from("site_content").upsert({
-      id: "main",
-      payload: cleanContent,
-      updated_at: new Date().toISOString()
-    });
-    if (contentResult.error) {
-      setNotice(`Profil tersimpan, tetapi konten website gagal disimpan: ${contentResult.error.message}`);
-      setBusy(false);
-      return;
-    }
-
-    setContent(cleanContent);
-    setNotice("Profil dan konten website berhasil diperbarui.");
-    setBusy(false);
   };
 
   const uploadFile = async (file: File, folder: "profiles" | "certificates") => {
@@ -592,17 +598,27 @@ export default function AdminPage() {
   };
 
   const saveCertificate = async (certificate: Certificate) => {
-    if (!supabase) return;
+    if (!supabase) {
+      setNotice("Supabase belum dikonfigurasi. Sertifikat tidak dapat disimpan.");
+      return;
+    }
     setBusy(true);
-    const { error } = await supabase.from("certificates").update({
-      title: certificate.title,
-      issuer: certificate.issuer,
-      category: certificate.category,
-      published: certificate.published
-    }).eq("id", certificate.id);
-    setNotice(error ? `Gagal memperbarui sertifikat: ${error.message}` : "Sertifikat diperbarui.");
-    if (!error) await loadDashboardData();
-    setBusy(false);
+    setNotice("");
+    try {
+      const { data, error } = await supabase.from("certificates").update({
+        title: certificate.title,
+        issuer: certificate.issuer,
+        category: certificate.category,
+        published: certificate.published
+      }).eq("id", certificate.id).select("id").maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Error("Sertifikat tidak ditemukan atau akun ini tidak memiliki izin untuk mengubahnya.");
+      setNotice(`Sertifikat "${certificate.title}" berhasil disimpan.`);
+    } catch (error) {
+      setNotice(`Gagal memperbarui sertifikat: ${error instanceof Error ? error.message : "Kesalahan tidak diketahui."}`);
+    } finally {
+      setBusy(false);
+    }
   };
 
   const deleteCertificate = async (id: string) => {
