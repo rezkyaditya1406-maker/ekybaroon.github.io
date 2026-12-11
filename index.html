@@ -439,12 +439,12 @@
       </div>
 
       <form class="contact-form" id="contactForm">
-        <input type="text" name="name" placeholder="Your Name" required>
-        <input type="email" name="email" placeholder="Your Email" required>
-        <input type="text" name="subject" placeholder="Subject">
-        <textarea name="message" placeholder="Your Message..." required></textarea>
-        <button type="submit">Send Message ↗</button>
-        <small id="formStatus">Form demo: pengiriman melalui aplikasi email.</small>
+        <input type="text" name="name" placeholder="Nama kamu" aria-label="Nama kamu" autocomplete="name" required>
+        <input type="email" name="email" placeholder="Email kamu" aria-label="Email kamu" autocomplete="email" required>
+        <input type="text" name="subject" placeholder="Subjek (opsional)" aria-label="Subjek (opsional)">
+        <textarea name="message" placeholder="Tulis pesan kamu..." aria-label="Pesan kamu" required></textarea>
+        <button type="submit">Kirim Pesan ↗</button>
+        <small id="formStatus" role="status" aria-live="polite">Pesan akan dikirim melalui formulir ini.</small>
       </form>
     </section>
 

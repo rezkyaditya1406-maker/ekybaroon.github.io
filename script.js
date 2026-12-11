@@ -221,6 +221,10 @@ document.querySelectorAll(".nav-links a").forEach(link => {
     navLinks.classList.remove("open");
     menuToggle.textContent = "☰";
     menuToggle.setAttribute("aria-expanded", "false");
+    const target = document.querySelector(link.getAttribute("href"));
+    target?.querySelectorAll(".reveal-on-scroll").forEach(element => {
+      element.classList.add("is-visible");
+    });
   });
 });
 
@@ -295,14 +299,14 @@ contactForm.addEventListener("submit", async event => {
   const config = window.PORTFOLIO_SUPABASE_CONFIG;
   if (!config || !config.url || !config.anonKey) {
     document.getElementById("formStatus").textContent =
-      "Form belum tersambung. Konfigurasikan Supabase terlebih dahulu.";
+      "Form belum tersambung. Supabase perlu dikonfigurasi terlebih dahulu.";
     return;
   }
 
   const status = document.getElementById("formStatus");
   const submitButton = contactForm.querySelector('button[type="submit"]');
   submitButton.disabled = true;
-  status.textContent = "Mengirim pesan...";
+  status.textContent = "Sedang mengirim pesan...";
 
   try {
     const response = await fetch(`${config.url.replace(/\/$/, "")}/rest/v1/messages`, {
@@ -324,9 +328,7 @@ contactForm.addEventListener("submit", async event => {
     status.textContent = "Pesan berhasil dikirim. Terima kasih!";
   } catch (error) {
     console.error("Could not send portfolio contact message:", error);
-    status.textContent = error instanceof Error
-      ? `Pesan gagal dikirim: ${error.message}`
-      : "Pesan gagal dikirim. Coba lagi beberapa saat.";
+    status.textContent = "Pesan belum berhasil dikirim. Silakan coba lagi beberapa saat.";
   } finally {
     submitButton.disabled = false;
   }
