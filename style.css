@@ -4530,8 +4530,8 @@ body.portfolio-entered .hero-footer {
 }
 
 body.motion-ready .reveal-on-scroll {
-  opacity: 1;
-  filter: none;
+  opacity: 1 !important;
+  filter: none !important;
   transform: none;
   transition: none;
   will-change: auto;
