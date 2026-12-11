@@ -7,6 +7,13 @@ const noCacheHeaders = [
 
 const nextConfig = {
   images: { unoptimized: true },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/portfolio/index.html" },
+      ],
+    };
+  },
   async headers() {
     return [
       { source: "/", headers: noCacheHeaders },

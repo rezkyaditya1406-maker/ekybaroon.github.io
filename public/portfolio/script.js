@@ -350,6 +350,26 @@ function isObject(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+const placeholderPortfolioTitles = new Set([
+  "network monitoring system",
+  "personal portfolio",
+  "mikrotik configuration",
+  "it tools collection",
+  "mengenal mikrotik lebih dalam",
+  "pentingnya pendidikan di era digital"
+]);
+
+function isPlaceholderPortfolioTitle(title) {
+  return typeof title === "string" && placeholderPortfolioTitles.has(title.trim().toLocaleLowerCase("id-ID"));
+}
+
+function appendEmptyState(container, message) {
+  const emptyState = document.createElement("p");
+  emptyState.className = "empty-state";
+  emptyState.textContent = message;
+  container.append(emptyState);
+}
+
 function setText(selector, value) {
   const element = document.querySelector(selector);
   if (element && typeof value === "string") element.textContent = value;
@@ -419,7 +439,12 @@ function renderProjects(projects) {
   const marks = ["⌘", "EB", "⌘", "✳"];
   container.replaceChildren();
 
-  projects.filter(item => isObject(item) && typeof item.title === "string" && item.title.trim())
+  projects.filter(item =>
+    isObject(item)
+    && typeof item.title === "string"
+    && item.title.trim()
+    && !isPlaceholderPortfolioTitle(item.title)
+  )
     .forEach((project, index) => {
       const card = document.createElement("article");
       card.className = "project-card";
@@ -446,6 +471,9 @@ function renderProjects(projects) {
       card.append(art, title, kind, description);
       container.append(card);
     });
+  if (container.children.length === 0) {
+    appendEmptyState(container, "Belum ada proyek yang dipublikasikan.");
+  }
   applyProjectFilter();
 }
 
@@ -546,7 +574,12 @@ function renderBlogPosts(posts) {
   const artClasses = ["blog-one", "blog-two"];
   container.replaceChildren();
 
-  posts.filter(item => isObject(item) && typeof item.title === "string" && item.title.trim())
+  posts.filter(item =>
+    isObject(item)
+    && typeof item.title === "string"
+    && item.title.trim()
+    && !isPlaceholderPortfolioTitle(item.title)
+  )
     .forEach((post, index) => {
       const card = document.createElement("article");
       card.className = "blog-card";
@@ -562,6 +595,10 @@ function renderBlogPosts(posts) {
       card.append(art, category, title, description);
       container.append(card);
     });
+
+  if (container.children.length === 0) {
+    appendEmptyState(container, "Belum ada artikel yang dipublikasikan.");
+  }
 }
 
 function applySharedProfile(profile, content) {

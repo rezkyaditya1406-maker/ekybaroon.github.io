@@ -73,40 +73,8 @@ export const initialPortfolioContent: PortfolioContent = {
   ],
   achievements: initialAchievements,
   education: initialEducation,
-  projects: [
-    {
-      title: "Network Monitoring System",
-      category: "Computer Networking",
-      description: "Pemantauan perangkat dan koneksi jaringan."
-    },
-    {
-      title: "Personal Portfolio",
-      category: "Web Development",
-      description: "Website untuk memperkenalkan profil dan karya."
-    },
-    {
-      title: "MikroTik Configuration",
-      category: "Network Administration",
-      description: "Konfigurasi dan dokumentasi jaringan MikroTik."
-    },
-    {
-      title: "IT Tools Collection",
-      category: "Technology",
-      description: "Kumpulan alat bantu untuk kebutuhan IT."
-    }
-  ],
-  blogPosts: [
-    {
-      title: "Mengenal MikroTik Lebih Dalam",
-      category: "Networking",
-      description: "Catatan pembelajaran jaringan komputer."
-    },
-    {
-      title: "Pentingnya Pendidikan di Era Digital",
-      category: "Education",
-      description: "Belajar dan berkembang melalui teknologi."
-    }
-  ],
+  projects: [],
+  blogPosts: [],
   socialLinks: {
     instagram: "",
     github: "",

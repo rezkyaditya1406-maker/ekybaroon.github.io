@@ -4965,6 +4965,16 @@ body.motion-ready .reveal-on-scroll.is-visible {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 24px;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
 @media(max-width: 900px) {
   .about-layout,
   .portfolio-layout,
